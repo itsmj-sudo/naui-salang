@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Naui salang Web.</title>
+
+  <style>
+    :root {
+      --glass-bg: rgba(255,255,255,0.12);
+      --glass-border: rgba(255,255,255,0.18);
+      --accent: #ffd7d9;
+      --text: #fff;
+      --blur: 10px;
+      --maxw: 870px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      background: url("mj.jpg") center/cover no-repeat;
+      background-attachment: scroll;
+      overflow-y: auto;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 5vw 6vw;
+      text-align: center;
+      max-width: var(--maxw);
+      width: 90%;
+      backdrop-filter: blur(var(--blur));
+      box-shadow: 0 4px 25px rgba(0,0,0,0.3);
+      margin: 20px;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .icons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .icon {
+      cursor: pointer;
+      background: rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 15px;
+      width: 90px;
+      transition: 0.3s;
+    }
+
+    .icon:hover {
+      background: rgba(255,255,255,0.2);
+      transform: scale(1.05);
+    }
+
+    small {
+      display: block;
+      margin-top: 8px;
+    }
+
+    .smallfoot {
+      margin-top: 30px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Password overlay */
+    .pw-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .pw-card {
+      background: #fff;
+      color: #000;
+      padding: 25px 35px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .pw-card input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .pw-card button {
+      margin-top: 12px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #444;
+      color: white;
+      cursor: pointer;
+    }
+
+    .pw-card button:hover {
+      background: #222;
+    }
+
+    .error {
+      color: red;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      overflow-y: auto; /* allow scroll on mobile */
+    }
+
+    .modal {
+      background: rgba(20,20,20,0.95);
+      border-radius: 16px;
+      padding: 20px;
+      color: #fff;
+      width: 90%;
+      max-width: 600px;
+      max-height: 90vh; /* responsive height */
+      overflow-y: auto; /* scroll inside modal */
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      position: sticky;
+      top: 0;
+      background: rgba(20,20,20,0.95);
+      z-index: 2;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .pics {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .pics img {
+      width: 100%;
+      max-width: 180px;
+      border-radius: 10px;
+      margin: 5px;
+      height: auto;
+    }
+
+    .card {
+      text-align: left;
+    }
+
+    .messagebig {
+      font-size: 1.4em;
+      font-weight: bold;
+    }
+
+    iframe {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 10px;
+      height: auto;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.4em;
+      }
+
+      .icon {
+        width: 70px;
+        padding: 10px;
+      }
+
+      .messagebig {
+        font-size: 1.1em;
+      }
+
+      .pw-card {
+        width: 85%;
+        padding: 20px;
+      }
+
+      .pics img {
+        max-width: 45%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="glass">
+      <h1>𝐣𝐮𝐬𝐭 𝐨𝐧𝐥𝐲 𝐟𝐨𝐫 𝐲𝐨𝐮</h1>
+      <div class="icons" role="list">
+        <div class="icon" id="icon-message" role="button" tabindex="0" aria-label="Message">
+          <div style="font-size:36px;">✉️</div>
+          <small>Letter</small>
+        </div>
+
+        <div class="icon" id="icon-picture" role="button" tabindex="0" aria-label="Picture">
+          <div style="font-size:36px;">🖼️</div>
+          <small>Picture</small>
+        </div>
+
+        <div class="icon" id="icon-video" role="button" tabindex="0" aria-label="Video">
+          <div style="font-size:36px;">🎥</div>
+          <small>Video</small>
+        </div>
+
+        <div class="icon" id="icon-music" role="button" tabindex="0" aria-label="Music">
+          <div style="font-size:36px;">🎵</div>
+          <small>Music</small>
+        </div>
+      </div>
+
+      <div class="smallfoot muted">pick any gift</div>
+    </div>
+  </div>
+
+  <!-- Password overlay -->
+  <div class="pw-overlay" id="pwOverlay" aria-modal="true" role="dialog">
+    <div class="pw-card" role="document">
+      <h2>Enter Password</h2>
+      <input id="pwInput" type="password" placeholder="Password" aria-label="Password" />
+      <button id="pwBtn">Unlock</button>
+      <div class="error" id="pwError" aria-live="polite" style="display:none;"></div>
+      <div style="height:8px"></div>
+      <div style="font-size:13px;color:rgba(12, 2, 2, 0.6)">Hint: ask sender if needed</div>
+    </div>
+  </div>
+
+  <!-- modal backdrop -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-hidden="true">
+    <div class="modal" role="document">
+      <header>
+        <strong id="modalTitle">Item</strong>
+        <button class="close-btn" id="modalClose" aria-label="Close">✕</button>
+      </header>
+      <div class="body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const CORRECT = "Dagol";
+    const pwOverlay = document.getElementById('pwOverlay');
+    const pwInput = document.getElementById('pwInput');
+    const pwBtn = document.getElementById('pwBtn');
+    const pwError = document.getElementById('pwError');
+
+    function unlock() {
+      const val = pwInput.value || "";
+      if (val === CORRECT) {
+        pwOverlay.style.display = 'none';
+        pwError.style.display = 'none';
+        document.getElementById('icon-message').focus();
+      } else {
+        pwError.style.display = 'block';
+        pwError.textContent = 'Wrong password. Please try again.';
+        pwInput.value = '';
+        pwInput.focus();
+      }
+    }
+
+    pwBtn.addEventListener('click', unlock);
+    pwInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') unlock();
+    });
+
+    const backdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+
+    function openModal(title, htmlContent) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = htmlContent;
+      backdrop.style.display = 'flex';
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden'; // lock background scroll
+    }
+
+    function closeModal() {
+      backdrop.style.display = 'none';
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = ''; // restore scroll
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+
+    document.getElementById('icon-message').addEventListener('click', () => {
+      openModal('A Letter', `
+        <div class="card">
+          <div class="messagebig">Happy Birthday!</div>
+          <p style="margin-top:12px;" class="muted">
+            Mahal kong Dagol,<br><br>
+            𝙸𝚝'𝚜 𝚢𝚘𝚞𝚛 𝙱𝚒𝚛𝚝𝚑𝚍𝚊𝚢 𝚝𝚘𝚍𝚊𝚢!🎊 𝙳𝚘𝚗'𝚝 𝚝𝚑𝚒𝚗𝚔 𝙸 𝚑𝚊𝚟𝚎 𝚏𝚘𝚛𝚐𝚘𝚝𝚝𝚎𝚗 𝚊𝚋𝚘𝚞𝚝 𝚒𝚝, 𝚜𝚒𝚗𝚌𝚎 𝚠𝚎'𝚛𝚎 𝚗𝚘 𝚕𝚘𝚗𝚐𝚎𝚛 𝚝𝚊𝚕𝚔𝚒𝚗𝚐.
+            𝙷𝙰𝙿𝙿𝚈 21𝚜𝚝 𝙱𝙸𝚁𝚃𝙷𝙳𝙰𝚈 𝙳𝙰𝙴! 𝙱𝚒𝚐𝚐𝚒𝚛𝚕 𝚗𝚊 𝚍𝚊𝚠 𝚜𝚢𝚊 𝚘𝚑?!𝚑𝚊𝚑𝚊𝚑𝚊.𝙱𝚃𝚆 𝙸 𝚑𝚘𝚙𝚎 𝚢𝚘𝚞𝚛 𝚍𝚊𝚢 𝚒𝚜 𝚏𝚒𝚕𝚕𝚎𝚍 𝚠𝚒𝚝𝚑 𝚊𝚕𝚕 𝚑𝚊𝚙𝚙𝚒𝚗𝚎𝚜𝚜 𝚊𝚗𝚍 𝚠𝚊𝚛𝚖𝚝𝚑 𝚢𝚘𝚞 𝚝𝚛𝚞𝚕𝚢 𝚍𝚎𝚜𝚎𝚛𝚟𝚎.
+            𝚏𝚒𝚐𝚑𝚝𝚒𝚗𝚐 𝚘𝚐 𝚊𝚖𝚙𝚘 𝚕𝚊𝚗𝚐 𝚓𝚍 𝚊𝚕𝚠𝚊𝚢𝚜 𝚙𝚊𝚛𝚊 𝚜𝚊 𝚒𝚖𝚘𝚗𝚐 𝚖𝚐𝚊 𝚐𝚘𝚊𝚕𝚜 𝚊𝚗𝚍 𝚍𝚛𝚎𝚊𝚖𝚜,𝚔𝚢 𝚔𝚊𝚋𝚊𝚕𝚘 𝚔𝚘 𝚗𝚊 𝚔𝚊𝚢𝚊 𝚗𝚒𝚖𝚘 𝚗𝚊 𝚖𝚊𝚊𝚌𝚑𝚒𝚎𝚟𝚎 𝚝𝚊𝚗𝚊𝚗 𝚋𝚊𝚜𝚝𝚊 𝚖𝚊𝚐 𝚎𝚏𝚏𝚘𝚛𝚝 𝚕𝚊𝚗𝚐 𝚓𝚍𝚔𝚊.
+            𝚊𝚢𝚊𝚠 𝚔𝚊𝚠𝚊𝚕𝚊𝚐 𝚙𝚊𝚐𝚕𝚊𝚘𝚖,𝚘𝚐 𝚊𝚢𝚊𝚠 𝚗𝚊 𝚎 𝚙𝚛𝚎𝚜𝚜𝚞𝚛𝚎 𝚎𝚖𝚘𝚗𝚐 𝚜𝚎𝚕𝚏.𝚎 𝚎𝚗𝚓𝚘𝚢 𝚕𝚊𝚗𝚐 𝚊𝚗𝚐 𝚕𝚒𝚏𝚎 𝚠𝚒𝚝𝚑 𝚐𝚘𝚘𝚍 𝚙𝚎𝚘𝚙𝚕𝚎 𝚗𝚐𝚊 𝚗𝚊𝚊𝚢 𝚐𝚘𝚘𝚍 𝚙𝚞𝚛𝚙𝚘𝚜𝚎 𝚜𝚊 𝚎𝚖𝚘𝚗𝚐 𝚕𝚒𝚏𝚎. 𝚊𝚗𝚍 𝚋𝚝𝚠 𝚞𝚗𝚝𝚊 𝚍𝚕𝚎 𝚗𝚊𝚔𝚊 𝚖 𝚛𝚎𝚋𝚎𝚕𝚍𝚎 𝚜𝚊 𝚎𝚖𝚘𝚗𝚐 𝚖𝚊𝚖𝚊 𝚘𝚐 𝚙𝚊𝚙𝚊,
+            𝚔𝚢 𝚙𝚊𝚛𝚊 𝚛𝚊𝚖𝚊𝚗 𝚜𝚊𝚋𝚗𝚊 𝚜𝚊 𝚎𝚖𝚞𝚑𝚊 𝚝𝚊𝚗𝚊𝚗 𝚗𝚒𝚕𝚊 𝚗𝚐𝚊 𝚖𝚐𝚊 𝚜𝚎𝚛𝚖𝚘𝚗.(𝚢𝚘𝚞 𝚔𝚗𝚘𝚠 𝚗𝚊𝚖𝚊𝚗 𝚐𝚞𝚛𝚘 𝚠𝚑𝚊𝚝 𝚒 𝚖𝚎𝚊𝚗), 𝚖𝚊𝚖𝚎𝚎𝚝 𝚛𝚊 𝚕𝚐𝚎𝚗𝚊 𝚗𝚒𝚖𝚘 𝚎𝚖𝚘𝚗𝚐 𝚖𝚛.𝚛𝚒𝚐𝚑𝚝 𝚙𝚞𝚑𝚘𝚗 𝚜𝚊 𝚛𝚒𝚐𝚑𝚝 𝚝𝚒𝚖𝚎 𝚘𝚐 𝚒𝚗 𝚐𝚘𝚍𝚜 𝚙𝚕𝚊𝚗.,𝚊𝚢𝚊𝚠 𝚕𝚊𝚗𝚐 𝚐𝚍 𝚙𝚊𝚐𝚍𝚊𝚕𝚒 𝚔𝚢 𝚋𝚊𝚜𝚒𝚗 𝚜𝚊𝚢𝚘𝚙 𝚗𝚊 𝚙𝚞𝚍 𝚗𝚊 𝚒𝚖𝚘𝚗𝚐 𝚖𝚊𝚙𝚒𝚕𝚒.(𝚖𝚊𝚍𝚒𝚖𝚊𝚕𝚊𝚜𝚘 𝚗𝚢𝚊)
+            𝚝𝚊𝚖𝚋𝚊𝚐 𝚗𝚊𝚗𝚊 𝚗𝚊𝚔𝚘 𝚗𝚒𝚖𝚘 𝚊𝚜 𝚊𝚢𝚊(𝚊𝚝𝚎 𝚗𝚐𝚊 𝚔𝚞𝚢𝚊 𝚋𝚊 𝚑𝚊𝚑𝚊𝚑𝚊).𝚎𝚖𝚜 𝚛𝚊 𝚋𝚝𝚊𝚠 𝚘𝚒𝚎,𝚊𝚗𝚐 𝚝𝚒𝚗𝚞𝚘𝚍 𝚐𝚢𝚍 𝚊𝚗𝚊 𝚔𝚢 𝚋𝚒𝚜𝚊𝚐 𝚍𝚕𝚎 𝚗𝚊𝚝𝚊 𝚜𝚊𝚖𝚎 𝚜𝚊𝚞𝚗𝚊 𝚔𝚊 𝚌𝚕𝚘𝚜𝚎, 𝚗𝚊𝚐 𝚌𝚊𝚛𝚎 𝚛𝚊𝚖𝚊𝚗 𝚐𝚎𝚑𝚊𝚙 𝚔𝚘 𝚗𝚒𝚖𝚘 𝚍𝚕𝚎 𝚕𝚊𝚗𝚐 𝚑𝚊𝚕𝚊𝚝𝚊 𝚔𝚢 𝚍𝚕𝚎 𝚖𝚊𝚗𝚔𝚘 𝚜𝚑𝚘𝚠𝚢.
+            𝚊𝚜 𝚒𝚗 𝚗𝚊𝚐𝚌𝚊𝚛𝚎 𝚠𝚊𝚕𝚊𝚢 𝚜𝚊𝚐𝚘𝚕 𝚊𝚝𝚒𝚔,𝚐𝚒𝚗𝚊 𝚜𝚊𝚋𝚊𝚢 𝚛𝚊 𝚝𝚒𝚔𝚊 𝚙𝚎𝚛𝚖𝚎 𝚜𝚊𝚊𝚔𝚘𝚗𝚐 𝚙𝚊𝚐 𝚊𝚖𝚙𝚘.𝚢𝚎𝚊𝚑 𝙴𝚟𝚎𝚗 𝚝𝚑𝚘𝚞𝚐𝚑 𝚝𝚑𝚒𝚗𝚐𝚜 𝚋𝚎𝚝𝚠𝚎𝚎𝚗 𝚞𝚜 𝚑𝚊𝚟𝚎 𝚌𝚑𝚊𝚗𝚐𝚎𝚍,𝚊𝚔𝚘𝚗𝚐 𝚏𝚎𝚎𝚕𝚒𝚗𝚐𝚜 𝚗𝚒𝚖𝚘 𝚜𝚊𝚖𝚎 𝚛𝚊 𝚐𝚎𝚑𝚊𝚙𝚞𝚗 𝚜𝚊𝚊𝚔𝚘𝚗 𝚗𝚊 𝚋𝚊𝚝𝚢𝚊𝚐 𝚙𝚊𝚐𝚔𝚊 𝚔𝚒𝚕𝚊𝚕𝚊𝚑𝚊𝚢 𝚗𝚊𝚝𝚘𝚗 𝚠𝚊𝚢𝚋𝚊𝚌𝚔 2023.
+            𝚊𝚗𝚐 𝚗𝚊𝚐 𝚋𝚊𝚐 𝚘 𝚕𝚊𝚗𝚐 𝚔𝚢 𝚗𝚊 𝚛𝚎𝚊𝚕𝚒𝚣𝚎 𝚗𝚊𝚔𝚘 𝚗𝚐𝚊 𝚕𝚘𝚟𝚎 𝚒𝚜 𝚗𝚘𝚝 𝚎𝚗𝚘𝚞𝚐𝚑 𝚜𝚊 𝚔𝚊𝚛𝚘𝚗 𝚗𝚊 𝚙𝚊𝚗𝚊𝚑𝚘𝚗,𝚘𝚐 𝚕𝚘𝚟𝚎 𝚒𝚜 𝚗𝚘𝚝 𝚏𝚘𝚛 𝚖𝚎.𝚜𝚘 𝚖𝚊𝚘 𝚝𝚘 𝚔𝚢 𝚕𝚘𝚟𝚎 𝚔𝚊𝚊𝚢𝚞 𝚝𝚒𝚔𝚊,𝙸 𝚑𝚊𝚟𝚎 𝚝𝚘 𝚕𝚎𝚝 𝚢𝚘𝚞 𝚐𝚘 𝚏𝚘𝚛 𝚢𝚘𝚞𝚛 𝚘𝚠𝚗 𝚐𝚘𝚘𝚍 𝚘𝚐 𝚜𝚊 𝚊𝚔𝚘𝚗𝚐 𝚔𝚊𝚞𝚐𝚊𝚕𝚒𝚗𝚐𝚘𝚗 𝚙𝚍.
+            𝚖𝚊𝚢𝚋𝚎 𝚒𝚗 𝚊𝚗𝚘𝚝𝚑𝚎𝚛 𝚕𝚒𝚏𝚎,𝚙𝚒𝚕𝚒𝚘𝚗 𝚐𝚎𝚑𝚊𝚙𝚞𝚗 𝚝𝚒𝚔𝚊 𝚘𝚐 𝚒 𝚙𝚛𝚘𝚖𝚒𝚜𝚎 𝚗𝚊 𝚗𝚐𝚊 𝚍𝚕𝚎 𝚗𝚊𝚔𝚘 𝚖𝚊𝚠𝚊𝚕𝚊 𝚗𝚒𝚖𝚘.𝚏𝚘𝚛 𝚗𝚘𝚠,𝚒 𝚌𝚑𝚎𝚛𝚒𝚜𝚑 𝚝𝚑𝚎 𝚖𝚎𝚖𝚘𝚛𝚒𝚎𝚜 𝚠𝚎'𝚟𝚎 𝚖𝚊𝚍𝚎 𝚊𝚗𝚍 𝚝𝚑𝚎 𝚖𝚘𝚖𝚎𝚗𝚝𝚜 𝚠𝚎'𝚟𝚎 𝚜𝚑𝚊𝚛𝚎𝚍.𝚒 𝚛𝚎𝚊𝚕𝚕𝚢 𝚖𝚒𝚜𝚜 𝚢𝚘𝚞 𝚏𝚘𝚛 𝚛𝚎𝚊𝚕. 𝙸'𝚖 𝚚𝚞𝚒𝚎𝚝𝚕𝚢 𝚛𝚘𝚘𝚝𝚒𝚗𝚐 𝚏𝚘𝚛 𝚢𝚘𝚞𝚛 𝚑𝚊𝚙𝚙𝚒𝚗𝚎𝚜𝚜 𝚏𝚛𝚘𝚖 𝚝𝚑𝚎 𝚜𝚒𝚍𝚎𝚕𝚒𝚗𝚎𝚜 𝚋𝚎𝚜𝚑𝚢𝚢.
+            𝙼𝚊𝚢 𝚝𝚑𝚒𝚜 𝚢𝚎𝚊𝚛 𝚋𝚛𝚒𝚗𝚐 𝚢𝚘𝚞 𝚊𝚖𝚊𝚣𝚒𝚗𝚐 𝚘𝚙𝚙𝚘𝚛𝚝𝚞𝚗𝚒𝚝𝚒𝚎𝚜, 𝚓𝚘𝚢, 𝚊𝚗𝚍 𝚎𝚟𝚎𝚛𝚢𝚝𝚑𝚒𝚗𝚐 𝚢𝚘𝚞𝚛 𝚑𝚎𝚊𝚛𝚝 𝚠𝚒𝚜𝚑𝚎𝚜 𝚏𝚘𝚛. 𝚃𝚊𝚔𝚎 𝚌𝚊𝚛𝚎 𝚊𝚗𝚍 𝚎𝚗𝚓𝚘𝚢 𝚢𝚘𝚞𝚛 𝚜𝚙𝚎𝚌𝚒𝚊𝚕 𝚍𝚊𝚢 𝚝𝚘 𝚝𝚑𝚎 𝚏𝚞𝚕𝚕𝚎𝚜𝚝!𝙼𝚞𝚊𝚑!😘 𝙼𝚊𝚔𝚎 𝚊 𝚠𝚒𝚜𝚑!! 🎂🎊 
+            <br><br>
+            — Your Sender 💌
+          </p>
+        </div>
+      `);
+    });
+
+    document.getElementById('icon-picture').addEventListener('click', () => {
+      openModal('Pictures sa Gwapa😍', `
+        <div class="card">
+          <div class="pics">
+            <img src="Dagol.jpg" alt="dagol" />
+            <img src="Dagolll.jpg" alt="dagolll" />
+            <img src="Dagoll.jpg" alt="dagoll" />
+          </div>
+        </div>
+      `);
+    });
+
+    document.getElementById('icon-video').addEventListener('click', () => {
+      openModal('Memories💖', `
+        <div class="card">
+          <p class="muted" style="margin-bottom:10px;">HAPPY BORNDAY DAGOL!!<br> Amo'nalat ni ang nahabilin sa ako gallery gd.
+            So mao nalang ning ebutang nakos vid. Ayaw pagbuot ky ako man naggama ani hahaha. Enjoy your day bitch!😉</p>
+          <iframe 
+            src="https://player.vimeo.com/video/1136010572"
+            frameborder="0"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            style="width:100%; aspect-ratio:16/9; border-radius:10px;">
+          </iframe>
+        </div>
+      `);
+    });
+
+    document.getElementById('icon-music').addEventListener('click', () => {
+      openModal('Music', `
+        <div class="card">
+          <p class="muted" style="margin-bottom:10px;">RANDOM SONGS PARA SA BIRTHDAY GIRL 
+            I'll always believe "using song for portraying what cannot say"🫶🏻</p>
+          <iframe style="border-radius:12px" 
+                  src="https://open.spotify.com/embed/track/2pW5kNCx133MWWirxegvng?utm_source=generator&theme=0"
+                  width="100%" height="152" frameborder="0"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+          </iframe>
+
+          <iframe style="border-radius:12px"
+                  src="https://open.spotify.com/embed/track/2Q7L8gyWRO3vT9Jn5i1dLx?utm_source=generator&theme=0"
+                  width="100%" height="152" frameborder="0"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+          </iframe>
+          
+          <iframe style="border-radius:12px"
+                  src="https://open.spotify.com/embed/track/5R7JUpJZBY4rfSZgqbt6ex?utm_source=generator&theme=0"
+                  width="100%" height="152" frameborder="0"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+          </iframe>
+        </div>
+      `);
+    });
+
+    document.querySelectorAll('.icon').forEach(el => {
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') el.click();
+      });
+    });
+
+    window.addEventListener('load', () => { pwInput.focus(); });
+  </script>
+</body>
+</html>
